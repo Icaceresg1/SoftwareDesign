@@ -1,4 +1,4 @@
-# Arquitectura de Componentes de Software 
+# Arquitectura de Componentes de Software — POLIMARKET
 
 Este repositorio contiene la documentación técnica y la implementación del sistema basado en componentes desarrollado para POLIMARKET.  
 El proyecto aplica principios de arquitectura de software centrados en modularidad, desacoplamiento, reutilización de componentes y exposición de servicios mediante APIs REST.
@@ -39,14 +39,17 @@ Los componentes están organizados por área funcional. Cada uno expone sus capa
 | Entregas     | EntregasComp     | Generar orden de entrega                      | POST /entregas/orden              |
 | Entregas     | EntregasComp     | Actualizar estado de entrega                  | PATCH /entregas/{id}              |
 
-Este diseño garantiza alta cohesión y bajo acoplamiento entre módulos, facilitando su evolución independiente.
-
 ---
 
 ## 4. Arquitectura de Componentes
 
-La arquitectura modular del sistema define cómo interactúan entre sí los componentes y cómo los diferentes clientes consumen los servicios REST expuestos.  
-Los diagramas correspondientes se encuentran en `/docs/architecture`.
+A continuación se incluyen los diagramas de arquitectura general del sistema y las interacciones entre clientes y componentes.
+
+### 4.1 Diagrama de Componentes
+
+![Diagrama de Componentes](diagrama_componentes.png)
+
+Este diagrama muestra cómo interactúan los clientes con la capa de negocio mediante servicios REST, y cómo cada componente gestiona funcionalidades específicas como ventas, bodega, proveedores, entregas y RRHH.
 
 ---
 
@@ -92,7 +95,20 @@ El repositorio incluye un video demostrativo del funcionamiento de la aplicació
 
 ---
 
-## 6. Enfoque de Integración y Reutilización
+## 6. Modelo de Clases del Sistema
+
+El siguiente diagrama ilustra la estructura de clases, atributos y relaciones entre los elementos del dominio.
+
+### 6.1 Diagrama de Clases
+
+![Diagrama de Clases](diagrama_clases.png)
+
+El modelo describe entidades como Pedido, Cliente, Producto, Proveedor, Venta, Entrega y su interacción con los componentes de negocio.  
+Este diagrama permite comprender cómo fluyen los datos y cómo se estructuran las dependencias entre clases.
+
+---
+
+## 7. Enfoque de Integración y Reutilización
 
 La arquitectura valida el concepto de reutilización del software, ya que un único componente (Proveedores) es consumido por dos clientes distintos sin duplicar lógica.  
 Esto permite mantener el código centralizado y reducir dependencias entre sistemas.
@@ -105,16 +121,16 @@ El sistema se diseñó bajo los principios de:
 
 ---
 
-## 7. Conclusiones
+## 8. Conclusiones
 
 La arquitectura basada en componentes utilizada en este proyecto demuestra su utilidad al facilitar la construcción de sistemas escalables y mantenibles.  
 Centralizar la lógica del negocio en componentes independientes y exponer sus funcionalidades a través de servicios REST permite integrar distintos clientes sin afectar la estructura interna del sistema.
 
-Este modelo de diseño proporciona una base sólida para futuras ampliaciones y la incorporación de nuevos módulos sin generar acoplamiento innecesario.
+Este modelo de diseño proporciona una base sólida para futuras ampliaciones y la incorporación de nuevos módulos.
 
 ---
 
-## 8. Estructura del Repositorio
+## 9. Estructura del Repositorio
 
 /docs
 /architecture
